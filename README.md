@@ -1,10 +1,9 @@
-```text
-    _      _      ____   _   _      _       ____    ___    ____   _____
-   / \    | |    |  _ \ | | | |    / \     / ___|  / _ \  |  _ \ | ____|
-  / _ \   | |    | |_) | | |_| |   / _ \   | |     | | | | | | | | |  _|
- / ___ \  | |___ |  __/  |  _  |  / ___ \  | |___  | |_| | | |_| | | |___
-/_/   \_\ |_____| |_|     |_| |_| /_/   \_\  \____|  \___/  |____/  |_____|
-```
+<p align="center">
+  <picture>
+    <source srcset="assets/ac-wordart-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="assets/ac-wordart-light.png" alt="AlphaCode" width="600">
+  </picture>
+</p>
 
 AlphaCode is an open-source AI coding agent that helps you write, explore, and run code using any AI model. It runs in the terminal and as a desktop/web application, with tools, agents, and extensions for day-to-day development work.
 

@@ -2,22 +2,24 @@ import { washStartTime } from "./entrance"
 
 // The wordmark's shapes on its 234 × 42 drawing grid. "inner" paths are the counters.
 const markPaths = [
-  { kind: "inner", d: "M18 30H6V18H18V30Z" },
-  { kind: "open", d: "M18 12H6V30H18V12ZM24 36H0V6H24V36Z" },
-  { kind: "inner", d: "M48 30H36V18H48V30Z" },
-  { kind: "open", d: "M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z" },
-  { kind: "inner", d: "M84 24V30H66V24H84Z" },
-  { kind: "open", d: "M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z" },
-  { kind: "inner", d: "M108 36H96V18H108V36Z" },
-  { kind: "open", d: "M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z" },
-  { kind: "inner", d: "M144 30H126V18H144V30Z" },
-  { kind: "code", d: "M144 12H126V30H144V36H120V6H144V12Z" },
-  { kind: "inner", d: "M168 30H156V18H168V30Z" },
-  { kind: "code", d: "M168 12H156V30H168V12ZM174 36H150V6H174V36Z" },
-  { kind: "inner", d: "M198 30H186V18H198V30Z" },
-  { kind: "code", d: "M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" },
-  { kind: "inner", d: "M234 24V30H216V24H234Z" },
-  { kind: "code", d: "M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z" },
+  { kind: "inner", d: "M6 6V18H18V6Z" },
+  { kind: "open", d: "M6 6V18H18V6ZM6 0H18V6H24V42H18V24H6V42H0V6H6Z" },
+  { kind: "inner", d: "" },
+  { kind: "open", d: "M26 0H32V36H50V42H26Z" },
+  { kind: "inner", d: "M58 12V18H70V12Z" },
+  { kind: "open", d: "M58 12V18H70V12ZM52 0H70V6H76V24H58V42H52Z" },
+  { kind: "inner", d: "" },
+  { kind: "open", d: "M78 0H84V18H96V0H102V42H96V24H84V42H78Z" },
+  { kind: "inner", d: "M110 6V18H122V6Z" },
+  { kind: "open", d: "M110 6V18H122V6ZM110 0H122V6H128V42H122V24H110V42H104V6H110Z" },
+  { kind: "inner", d: "" },
+  { kind: "code", d: "M136 0H154V12H136V30H154V42H136V36H130V6H136Z" },
+  { kind: "inner", d: "M162 12V30H174V12Z" },
+  { kind: "code", d: "M162 12V30H174V12ZM162 0H174V6H180V36H174V42H162V36H156V6H162Z" },
+  { kind: "inner", d: "M188 12V30H200V12Z" },
+  { kind: "code", d: "M188 12V30H200V12ZM182 0H200V6H206V36H200V42H182Z" },
+  { kind: "inner", d: "" },
+  { kind: "code", d: "M208 0H232V6H214V18H226V24H214V36H232V42H208Z" },
 ] as const
 
 type Point = [number, number]
@@ -92,9 +94,9 @@ function timeAt(share: number) {
 
 // The word's letters: each one's two paths (counter, then shape), its contours for the entrance,
 // and its corners for the optional node points (each with the share of the entrance at which the
-// outline reaches it). Letters sit every 30 units: 24 wide with a one-module gap.
-const WORD = "opencode"
-export const SLOT = 30
+// outline reaches it). Letters sit every 26 units: 24 wide with a two-unit gap.
+const WORD = "ALPHACODE"
+export const SLOT = 26
 export const letters = [...WORD].map((char, index) => {
   const own = contours.filter((contour) => contour.letter === index)
   const reached = new Map<string, { point: Point; at: number }>()
@@ -114,11 +116,9 @@ export const letters = [...WORD].map((char, index) => {
   }
 })
 const home = letters.map((_, index) => index)
-// On phones (site.css, max-width 40rem) the word stacks in two lines of COLUMNS letters, "open"
-// over "code", scaled up to the full width. The lines are LINE units apart, a letter's full height,
-// so the "p" descender ends level with the top of the "d" ascender. They interlock without
-// touching in any order: a descender is a letter's left stem and an ascender its right.
-const COLUMNS = 4
+// On phones (site.css, max-width 40rem) the word stacks in two lines, "ALPHA" (COLUMNS letters)
+// over "CODE", scaled up to the full width. The lines are LINE units apart, a letter's full height.
+const COLUMNS = 5
 const LINE = 42
 const STACKED = "(max-width: 40rem)"
 
@@ -193,9 +193,9 @@ export function wordmark(
   const slotOf = (letter: number) => order.indexOf(letter)
   const reordered = () => order.some((item, slot) => item !== home[slot])
   // Whether the word is stacked in two lines (phones), and drawing units per screen pixel there, for
-  // the lift and the pointer. The stacked word is 4 letters (114 units) across the same width.
+  // the lift and the pointer. The stacked word is 5 letters (130 units) across the same width.
   const stacked = () => matchMedia(STACKED).matches
-  const unit = () => (stacked() ? 114 : 234) / Math.max(1, svg.getBoundingClientRect().width)
+  const unit = () => (stacked() ? COLUMNS * SLOT : 234) / Math.max(1, svg.getBoundingClientRect().width)
   // Where a slot is in the word, in drawing units: one line, or two of COLUMNS on phones.
   const spot = (slot: number) =>
     stacked() ? { x: (slot % COLUMNS) * SLOT, y: Math.floor(slot / COLUMNS) * LINE } : { x: slot * SLOT, y: 0 }
@@ -302,8 +302,8 @@ export function wordmark(
     const x = start.x + Math.round(pointerX - origin.x) * origin.unit
     const y = start.y + Math.round(pointerY - origin.y) * origin.unit
     groups[origin.letter].style.transform = `translate3d(${x - origin.letter * SLOT}px, ${y - 2 * origin.unit}px, 0)`
-    const lines = stacked() ? letters.length / COLUMNS : 1
-    const columns = letters.length / lines
+    const lines = stacked() ? 2 : 1
+    const columns = stacked() ? COLUMNS : letters.length
     const current = slotOf(origin.letter)
     const nearest = (position: number, at: number, size: number, count: number) => {
       const forward = Math.floor((position - size / 2 - HYSTERESIS) / size) + 1
@@ -312,7 +312,7 @@ export function wordmark(
     }
     const line = nearest(y, Math.floor(current / columns), LINE, lines)
     const column = nearest(x, current % columns, SLOT, columns)
-    const slot = line * columns + column
+    const slot = Math.min(letters.length - 1, line * columns + column)
     if (slot !== current) place(origin.letter, slot)
     show()
   }
@@ -362,7 +362,7 @@ export function wordmark(
     if (!direction && event.key !== "Home" && event.key !== "End") return
     event.preventDefault()
     const target =
-      event.key === "Home" ? 0 : event.key === "End" ? letters.length - 1 : Math.max(0, Math.min(7, slot + direction))
+      event.key === "Home" ? 0 : event.key === "End" ? letters.length - 1 : Math.max(0, Math.min(letters.length - 1, slot + direction))
     if (held || event.altKey) {
       if (target === slot) return
       place(letter, target)

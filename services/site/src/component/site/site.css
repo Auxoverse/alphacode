@@ -2112,27 +2112,26 @@ html:has([data-site][data-theme="dark"]) {
        (--home); a letter picked up from the keyboard is lifted by --lift. A dragged letter's inline
        transform wins over this while it is held. */
     [data-slot="letter"] {
-      transform: translate(calc((var(--slot, 0) - var(--home, 0)) * 30px), var(--lift, 0px));
+      transform: translate(calc((var(--slot, 0) - var(--home, 0)) * 26px), var(--lift, 0px));
     }
 
-    /* Phones: two lines, "open" over "code", each as wide as the one line was. The SVG takes the
-       stacked shape (4 letters, 114 units, by two 42-unit lines 42 apart, so descenders end level
-       with the next line's ascenders) and the stage scales the
+    /* Phones: two lines, "ALPHA" over "CODE", each as wide as the one line was. The SVG takes the
+       stacked shape (5 letters, 130 units, by two 42-unit lines 42 apart) and the stage scales the
        drawing up to fill it; slots fill the top line first. Pure CSS, so the server's markup is
        already stacked. */
     @media (max-width: 40rem) {
       svg {
-        aspect-ratio: 114 / 84;
+        aspect-ratio: 130 / 84;
       }
 
       [data-slot="stage"] {
-        transform: scale(calc(234 / 114));
+        transform: scale(calc(234 / 130));
       }
 
       [data-slot="letter"] {
         transform: translate(
-          calc((mod(var(--slot, 0), 4) - var(--home, 0)) * 30px),
-          calc(round(down, var(--slot, 0) / 4, 1) * 42px + var(--lift, 0px))
+          calc((mod(var(--slot, 0), 5) - var(--home, 0)) * 26px),
+          calc(round(down, var(--slot, 0) / 5, 1) * 42px + var(--lift, 0px))
         );
       }
     }

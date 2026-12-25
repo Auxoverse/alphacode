@@ -10,7 +10,7 @@ import { letters, SLOT, wordmark, wordmarkTiming } from "./wordmark"
  * top left corner while its hatch wipes in from there, each node fading in as the outline passes
  * it; "hatch only" starts from the drawn outlines. Reduced motion shows the mark.
  *
- * On phones the word stacks in two lines, "open" over "code" (CSS only, so it is stacked from the
+ * On phones the word stacks in two lines, "ALPHA" over "CODE" (CSS only, so it is stacked from the
  * server's markup).
  *
  * With `play`, the letters are a reorderable list: drag one sideways (or pick it up with Space and
@@ -26,7 +26,7 @@ export function Wordmark(props: {
   entrance?: "draw" | "hatch only" | "off"
   speed?: number
   play?: boolean
-  /** Called with whether the letters are out of their "opencode" order, once each move settles. */
+  /** Called with whether the letters are out of their "ALPHACODE" order, once each move settles. */
   onOrder?: (reordered: boolean) => void
 }) {
   let svg!: SVGSVGElement
@@ -147,7 +147,7 @@ export function Wordmark(props: {
                   </For>
                 </Show>
                 <Show when={props.play}>
-                  <rect data-slot="focus" x={index() * SLOT - 3} y="-3" width="30" height="48" />
+                  <rect data-slot="focus" x={index() * SLOT - 3} y="-3" width={SLOT} height="48" />
                 </Show>
               </g>
             )}
@@ -176,22 +176,20 @@ export function LogoIcon() {
 export function Logo() {
   return (
     <svg width="117" height="21" viewBox="0 0 234 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18 30H6V18H18V30Z" data-slot="inner" />
-      <path d="M18 12H6V30H18V12ZM24 36H0V6H24V36Z" data-slot="open" />
-      <path d="M48 30H36V18H48V30Z" data-slot="inner" />
-      <path d="M36 30H48V12H36V30ZM54 36H36V42H30V6H54V36Z" data-slot="open" />
-      <path d="M84 24V30H66V24H84Z" data-slot="inner" />
-      <path d="M84 24H66V30H84V36H60V6H84V24ZM66 18H78V12H66V18Z" data-slot="open" />
-      <path d="M108 36H96V18H108V36Z" data-slot="inner" />
-      <path d="M108 12H96V36H90V6H108V12ZM114 36H108V12H114V36Z" data-slot="open" />
-      <path d="M144 30H126V18H144V30Z" data-slot="inner" />
-      <path d="M144 12H126V30H144V36H120V6H144V12Z" data-slot="code" />
-      <path d="M168 30H156V18H168V30Z" data-slot="inner" />
-      <path d="M168 12H156V30H168V12ZM174 36H150V6H174V36Z" data-slot="code" />
-      <path d="M198 30H186V18H198V30Z" data-slot="inner" />
-      <path d="M198 12H186V30H198V12ZM204 36H180V6H198V0H204V36Z" data-slot="code" />
-      <path d="M234 24V30H216V24H234Z" data-slot="inner" />
-      <path d="M216 12V18H228V12H216ZM234 24H216V30H234V36H210V6H234V24Z" data-slot="code" />
+      <path d="M6 6V18H18V6Z" data-slot="inner" />
+      <path d="M6 6V18H18V6ZM6 0H18V6H24V42H18V24H6V42H0V6H6Z" data-slot="open" />
+      <path d="M26 0H32V36H50V42H26Z" data-slot="open" />
+      <path d="M58 12V18H70V12Z" data-slot="inner" />
+      <path d="M58 12V18H70V12ZM52 0H70V6H76V24H58V42H52Z" data-slot="open" />
+      <path d="M78 0H84V18H96V0H102V42H96V24H84V42H78Z" data-slot="open" />
+      <path d="M110 6V18H122V6Z" data-slot="inner" />
+      <path d="M110 6V18H122V6ZM110 0H122V6H128V42H122V24H110V42H104V6H110Z" data-slot="open" />
+      <path d="M136 0H154V12H136V30H154V42H136V36H130V6H136Z" data-slot="code" />
+      <path d="M162 12V30H174V12Z" data-slot="inner" />
+      <path d="M162 12V30H174V12ZM162 0H174V6H180V36H174V42H162V36H156V6H162Z" data-slot="code" />
+      <path d="M188 12V30H200V12Z" data-slot="inner" />
+      <path d="M188 12V30H200V12ZM182 0H200V6H206V36H200V42H182Z" data-slot="code" />
+      <path d="M208 0H232V6H214V18H226V24H214V36H232V42H208Z" data-slot="code" />
     </svg>
   )
 }

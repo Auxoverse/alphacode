@@ -83,7 +83,7 @@ export function brandContent(t: Translate) {
       },
       {
         title: "Wordmark",
-        body: "The full name in the OpenCode letterforms. Use it wherever there is room to spell out the name.",
+        body: "The full name in the AlphaCode letterforms. Use it wherever there is room to spell out the name.",
         kind: "wordmark",
         assets: [
           {
@@ -148,16 +148,16 @@ export function brandContent(t: Translate) {
         {
           name: "Light",
           swatches: [
-            { name: "Ink", use: "The logo's outline and the letters of “code”.", hex: "#1F1F1F" },
-            { name: "Ink 70%", use: "The letters of “open”.", ink: "The ink at 70% opacity.", hex: "#626262" },
+            { name: "Ink", use: "The logo's outline and the letters of “CODE”.", hex: "#1F1F1F" },
+            { name: "Ink 70%", use: "The letters of “ALPHA”.", ink: "The ink at 70% opacity.", hex: "#626262" },
             { name: "Ink 20%", use: "The logo's inner shade.", ink: "The ink at 20% opacity.", hex: "#D2D2D2" },
           ],
         },
         {
           name: "Dark",
           swatches: [
-            { name: "Ink", use: "The logo's outline and the letters of “code”.", hex: "#EEEEEE" },
-            { name: "Ink 72%", use: "The letters of “open”.", ink: "The ink at 72% opacity.", hex: "#AEAEAE" },
+            { name: "Ink", use: "The logo's outline and the letters of “CODE”.", hex: "#EEEEEE" },
+            { name: "Ink 72%", use: "The letters of “ALPHA”.", ink: "The ink at 72% opacity.", hex: "#AEAEAE" },
             { name: "Ink 28%", use: "The logo's inner shade.", ink: "The ink at 28% opacity.", hex: "#4B4B4B" },
           ],
         },
